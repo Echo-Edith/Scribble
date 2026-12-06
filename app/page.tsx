@@ -1,6 +1,10 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {Canvas,FabricImage,FabricObject,Rect,Circle,IText,FabricText,PencilBrush} from 'fabric';
+declare module "fabric" {
+ interface FabricObject {layerName?:string;reference?:boolean;locked?:boolean;}
+ interface FabricText {layerName?:string;reference?:boolean;locked?:boolean;}
+}
 type Layer=FabricObject & {layerName?:string;reference?:boolean;locked?:boolean};
 const props=['layerName','reference','locked'];
 export default function Editor(){
